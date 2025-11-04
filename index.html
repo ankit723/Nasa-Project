@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA - National Aeronautics and Space Administration</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="planets-container">
+        <div class="planet planet-1"></div>
+        <div class="planet planet-2"></div>
+        <div class="planet planet-3"></div>
+        <div class="planet planet-4"></div>
+        <div class="planet planet-5"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>NASA</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#missions">Missions</a></li>
+                <li><a href="#rovers">Mars Rovers</a></li>
+                <li><a href="#projects">Current Projects</a></li>
+                <li id="auth-link"><a href="login.html">Login</a></li>
+                <li id="admin-link" style="display: none;"><a href="admin.html">Admin</a></li>
+                <li id="logout-link" style="display: none;"><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Exploring the Universe</h1>
+            <p>Discover NASA's groundbreaking research, missions, and exploration of space</p>
+            <button class="cta-button" onclick="document.getElementById('research').scrollIntoView({behavior: 'smooth'})">Explore</button>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section id="research" class="section">
+        <div class="container">
+            <h2 class="section-title">NASA Space Center Research</h2>
+            <div class="research-grid">
+                <div class="research-card">
+                    <h3>Space Technology</h3>
+                    <p>NASA's Space Technology Mission Directorate develops transformative technologies that enable new capabilities and missions for NASA and the commercial space sector.</p>
+                </div>
+                <div class="research-card">
+                    <h3>Earth Science</h3>
+                    <p>NASA's Earth Science Division studies our planet's systems and processes to understand how Earth is changing and the consequences for life on Earth.</p>
+                </div>
+                <div class="research-card">
+                    <h3>Heliophysics</h3>
+                    <p>NASA's Heliophysics Division studies the Sun and its effects on the solar system, including space weather and the heliosphere.</p>
+                </div>
+                <div class="research-card">
+                    <h3>Astrophysics</h3>
+                    <p>NASA's Astrophysics Division explores the universe and searches for answers about how it began, evolved, and will end.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Famous Missions Section -->
+    <section id="missions" class="section bg-dark">
+        <div class="container">
+            <h2 class="section-title">Famous Successful Missions</h2>
+            <div class="missions-grid" id="missions-grid">
+                <!-- Missions will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Mars Rovers Section -->
+    <section id="rovers" class="section">
+        <div class="container">
+            <h2 class="section-title">Mars Rovers</h2>
+            <div class="rovers-grid" id="rovers-grid">
+                <!-- Rovers will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- NASA Images Gallery -->
+    <section id="gallery" class="section bg-dark">
+        <div class="container">
+            <h2 class="section-title">NASA Image Gallery</h2>
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Images will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Current Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">Current Projects & Upcoming Missions</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Artemis Program</h3>
+                    <p>NASA's program to return humans to the Moon and establish a sustainable presence there by 2025.</p>
+                    <span class="status upcoming">Upcoming</span>
+                </div>
+                <div class="project-card">
+                    <h3>Mars Sample Return</h3>
+                    <p>Ambitious mission to collect samples from Mars and return them to Earth for detailed analysis.</p>
+                    <span class="status current">Current</span>
+                </div>
+                <div class="project-card">
+                    <h3>James Webb Space Telescope</h3>
+                    <p>Next-generation space telescope exploring the universe in infrared wavelengths.</p>
+                    <span class="status active">Active</span>
+                </div>
+                <div class="project-card">
+                    <h3>Europa Clipper</h3>
+                    <p>Mission to investigate Jupiter's moon Europa and its potential habitability.</p>
+                    <span class="status upcoming">Upcoming</span>
+                </div>
+                <div class="project-card">
+                    <h3>Dragonfly Mission</h3>
+                    <p>Rotocraft lander mission to Saturn's moon Titan to explore its organic-rich environment.</p>
+                    <span class="status upcoming">Upcoming</span>
+                </div>
+                <div class="project-card">
+                    <h3>Psyche Mission</h3>
+                    <p>Journey to a unique metal asteroid orbiting the Sun between Mars and Jupiter.</p>
+                    <span class="status active">Active</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 NASA - National Aeronautics and Space Administration. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Create stars
+        function createStars() {
+            const starsContainer = document.createElement('div');
+            starsContainer.className = 'stars';
+            document.body.appendChild(starsContainer);
+            
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        createStars();
+    </script>
+</body>
+</html>
+

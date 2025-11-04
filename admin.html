@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - NASA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="planets-container">
+        <div class="planet planet-1"></div>
+        <div class="planet planet-2"></div>
+        <div class="planet planet-3"></div>
+        <div class="planet planet-4"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>NASA Admin</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="container">
+            <h1 class="admin-title">Admin Dashboard</h1>
+            
+            <!-- Users Management -->
+            <section class="admin-section">
+                <h2>Users Database</h2>
+                <div class="admin-controls">
+                    <button onclick="refreshUsers()" class="admin-button">Refresh</button>
+                    <button onclick="exportUsers()" class="admin-button">Export CSV</button>
+                </div>
+                <div class="users-table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Registration Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Add User Section -->
+            <section class="admin-section">
+                <h2>Add New User</h2>
+                <form id="add-user-form" class="admin-form">
+                    <div class="form-group">
+                        <label for="admin-name">Name</label>
+                        <input type="text" id="admin-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-email">Email</label>
+                        <input type="email" id="admin-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-password">Password</label>
+                        <input type="password" id="admin-password" name="password" minlength="6" required>
+                    </div>
+                    <div id="admin-error-message" class="error-message"></div>
+                    <div id="admin-success-message" class="success-message"></div>
+                    <button type="submit" class="admin-button">Add User</button>
+                </form>
+            </section>
+
+            <!-- Statistics -->
+            <section class="admin-section">
+                <h2>Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <p id="total-users">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Sessions</h3>
+                        <p id="active-sessions">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Database Size</h3>
+                        <p id="db-size">0 KB</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        // Create stars
+        function createStars() {
+            const starsContainer = document.createElement('div');
+            starsContainer.className = 'stars';
+            document.body.appendChild(starsContainer);
+            
+            for (let i = 0; i < 80; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        createStars();
+
+        // Check if user is logged in and is admin
+        if (!isLoggedIn() || !isAdmin()) {
+            window.location.href = 'login.html';
+        }
+        
+        // Load users on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            loadUsers();
+            updateStatistics();
+        });
+    </script>
+</body>
+</html>
+
